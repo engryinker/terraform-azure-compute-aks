@@ -7,10 +7,10 @@ module "aks_cluster" {
   version  = "0.8.4"
   for_each = var.aks_clusters
 
-  name                                      = each.value.name
+  name                                      = local.aks_clusters_names[each.key]
   location                                  = var.location
   parent_id                                 = data.azurerm_resource_group.this.id
-  tags                                      = coalesce(each.value.tags, var.tags)
+  tags                                      = local.aks_clusters_tags[each.key]
   enable_telemetry                          = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   bootstrap_profile                         = each.value.bootstrap_profile
   fqdn_subdomain                            = each.value.fqdn_subdomain
